@@ -84,16 +84,18 @@ function Hero() {
             <p className="mt-3 max-w-sm font-display text-xl font-semibold tracking-tight text-slate-950">A coordinated route from clinical review to recovery.</p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500"><span><strong className="text-slate-900">15,000+</strong> patients assisted</span><span><strong className="text-slate-900">98%</strong> satisfaction</span></div>
           </div>
-          <MetricBlock value="350+" label="Verified hospitals & centers" icon={Hospital} />
-          <MetricBlock value="24/7" label="Care coordination & board oversight" icon={Clock3} />
+          <MetricBlock value="350+" label="Verified hospitals & centers" icon={Hospital} link="/hospitals" />
+          <MetricBlock value="24/7" label="Care coordination & board oversight" icon={Clock3} link="/about" />
         </div>
       </div>
     </section>
   )
 }
 
-function MetricBlock({ value, label, icon: Icon }: { value: string; label: string; icon: typeof Hospital }) {
-  return <div className="border-b border-slate-200 px-0 py-6 sm:border-b-0 sm:px-6 sm:first:border-r lg:border-r lg:px-8"><Icon size={18} className="text-slate-500" /><p className="mt-4 font-display text-2xl font-semibold tracking-tight text-slate-950">{value}</p><p className="mt-1 max-w-[180px] text-xs leading-5 text-slate-500">{label}</p></div>
+function MetricBlock({ value, label, icon: Icon, link }: { value: string; label: string; icon: typeof Hospital; link?: string }) {
+  const content = <><Icon size={18} className="text-slate-500" /><p className="mt-4 font-display text-2xl font-semibold tracking-tight text-slate-950">{value}</p><p className="mt-1 max-w-[180px] text-xs leading-5 text-slate-500">{label}</p></>
+  if (!link) return <div className="border-b border-slate-200 px-0 py-6 sm:border-b-0 sm:px-6 sm:first:border-r lg:border-r lg:px-8">{content}</div>
+  return <Link to={link} className="group border-b border-slate-200 px-0 py-6 transition hover:bg-slate-50 sm:border-b-0 sm:px-6 sm:first:border-r lg:border-r lg:px-8">{content}<span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary-700">Explore <ArrowRight size={13} className="transition group-hover:translate-x-0.5" /></span></Link>
 }
 
 function TreatmentPlanner() {

@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom'
-import { Leaf, ArrowRight, Clock, CheckCircle2, Sparkles, Star, Quote } from 'lucide-react'
+import { Leaf, ArrowRight, Clock, CheckCircle2, Sparkles } from 'lucide-react'
 import { ayushSystems } from '../data/ayush'
 import { packages } from '../data/packages'
-import { stories } from '../data/stories'
 import Stars from '../components/Stars'
 
 export default function Ayush() {
   const ayushPackages = packages.filter((p) => p.isAyush)
-  const ayushStories = stories.filter((s) => s.isAyush)
 
   return (
     <div>
@@ -142,40 +140,6 @@ export default function Ayush() {
           </div>
         </div>
       </section>
-
-      {/* AYUSH stories */}
-      {ayushStories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
-          <div className="text-center">
-            <span className="chip bg-accent-50 text-accent-600"><Quote size={13} /> AYUSH Stories</span>
-            <h2 className="section-title mt-3 text-3xl">Healed through AYUSH</h2>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {ayushStories.map((s, i) => (
-              <div key={s.id} className="card p-6 hover:-translate-y-1 hover:shadow-glow transition-all duration-300 animate-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
-                <div className="flex items-center justify-between">
-                  <Quote size={28} className="text-primary-200" />
-                  <span className="chip bg-primary-50 text-primary-700"><Leaf size={11} /> AYUSH</span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">"{s.quote}"</p>
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-100 font-bold text-primary-700">{s.patientName[0]}</span>
-                    <div>
-                      <p className="font-semibold text-slate-900 text-sm">{s.patientName}</p>
-                      <p className="text-xs text-slate-500">{s.fromFlag} → 🇮🇳 {s.city}</p>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between">
-                    <p className="text-xs text-slate-500">{s.procedure}</p>
-                    <Stars value={s.rating} size={12} />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }

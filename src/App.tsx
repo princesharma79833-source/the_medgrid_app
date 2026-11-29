@@ -6,7 +6,6 @@ import Cities from './pages/Cities'
 import Ayush from './pages/Ayush'
 import Treatments from './pages/Treatments'
 import Hospitals from './pages/Hospitals'
-import Stories from './pages/Stories'
 import About from './pages/About'
 import Inquiry from './pages/Inquiry'
 import Login from './pages/Login'
@@ -25,7 +24,6 @@ export default function App() {
           <Route path="/treatments" element={<Treatments />} />
           <Route path="/hospitals" element={<Hospitals />} />
           <Route path="/operations" element={<Operations />} />
-          <Route path="/stories" element={<Stories />} />
           <Route path="/about" element={<About />} />
           <Route path="/inquiry" element={<Inquiry />} />
           <Route path="/login" element={<Login />} />

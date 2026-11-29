@@ -3,7 +3,7 @@ import { Leaf, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } fro
 
 export default function Footer() {
   const cols = [
-    { title: 'Explore', links: ['Indian Cities', 'Treatments', 'AYUSH Systems', 'Accredited Hospitals', 'Patient Stories'] },
+    { title: 'Explore', links: ['Indian Cities', 'Treatments', 'AYUSH Systems', 'Accredited Hospitals'] },
     { title: 'Company', links: ['About Us', 'How It Works', 'Careers', 'Press', 'Contact'] },
     { title: 'Support', links: ['Help Center', 'Visa for India', 'Insurance', 'Privacy Policy', 'Terms'] },
   ]
